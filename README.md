@@ -24,12 +24,22 @@ python -m http.server 4173
 ## Structure
 
 ```
-assets/img/     poster stills for the background videos
+assets/img/     logo lockups, favicons, poster stills for the videos
 assets/video/   looping hero footage (muted, autoplay, playsinline)
 css/style.css   design system + all page styles
 js/main.js      mobile nav, sticky call bar, GSAP scroll reveals
 previews/       reference screenshots (not linked from the site)
 ```
+
+## Logo
+
+`assets/img/logo.png` (dark ink, for light surfaces) and `logo-light.png` (for
+the dark footer) are a horizontal lockup — mark left, wordmark right — derived
+from the supplied artwork, which is stacked. The stacked original is kept at
+`logo-stacked.png`. `icon-32/180/512.png` are the favicon and touch icon.
+
+The logo reads "Mobile Mechanic Toronto" while the site copy still reads "GTA
+Mobile Tire Services" — that is deliberate, not a leftover.
 
 ## Notes
 

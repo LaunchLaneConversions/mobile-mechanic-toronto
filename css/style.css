@@ -55,6 +55,14 @@
 /* ---------------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+/* Kill the 300ms double-tap delay and the default blue flash on the phone
+   CTAs, which are the primary controls on this site. */
+a, button, input, select, textarea, label, summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(255, 90, 31, 0.18);
+}
+/* Anchor targets must clear the sticky header. */
+[id] { scroll-margin-top: 88px; }
 body, h1, h2, h3, h4, p, figure, blockquote, dl, dd { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 img, video { max-width: 100%; display: block; }
@@ -91,6 +99,7 @@ h1, h2, h3, h4 {
   line-height: 1.06;
   letter-spacing: -0.01em;
   color: var(--ink);
+  text-wrap: balance;
 }
 h1 { font-size: clamp(2.4rem, 8.5vw, 4.6rem); font-weight: 700; letter-spacing: -0.02em; }
 h2 { font-size: clamp(1.9rem, 6vw, 3rem); }
@@ -243,28 +252,15 @@ p { color: var(--steel); }
   font-size: 1.05rem;
   color: var(--ink);
 }
-.brand__mark {
-  width: 30px; height: 30px;
-  border-radius: 7px;
-  background: var(--ink);
-  color: var(--signal);
-  display: grid;
-  place-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 700;
+.brand__logo {
+  width: auto;
+  height: 23px;
   flex: none;
 }
-.brand__name { line-height: 1.05; }
-.brand__name small {
-  display: block;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
-  color: var(--steel);
-  text-transform: uppercase;
+@media (min-width: 720px) {
+  .brand__logo { height: 27px; }
 }
+.brand__logo--footer { height: 36px; }
 
 .nav-links {
   display: none;
